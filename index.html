@@ -10,3 +10,1616 @@
     <p>網站建設中...請稍後重新整理頁面。</p>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER GOMUSEUM | 數碼藝術體驗館</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <!-- ScrollTrigger Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-blue': '#00F0FF',
+                        'cyber-purple': '#6E2BFF',
+                        'cyber-pink': '#FF2A6D',
+                        'cyber-dark': '#0B1930',
+                        'cyber-black': '#000000',
+                        'cyber-gray': '#1A1A2E'
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'rajdhani': ['Rajdhani', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(0, 240, 255, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(0, 240, 255, 0.8), 0 0 30px rgba(0, 240, 255, 0.6)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles */
+        body {
+            overflow-x: hidden;
+            background-color: #0B1930;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .data-text {
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .neon-blue {
+            box-shadow: 0 0 5px #00F0FF, 0 0 10px #00F0FF;
+            border: 1px solid #00F0FF;
+        }
+        
+        .neon-purple {
+            box-shadow: 0 0 5px #6E2BFF, 0 0 10px #6E2BFF;
+            border: 1px solid #6E2BFF;
+        }
+        
+        .neon-pink {
+            box-shadow: 0 0 5px #FF2A6D, 0 0 10px #FF2A6D;
+            border: 1px solid #FF2A6D;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #FF2A6D;
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00F0FF;
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% {
+                clip-path: inset(36% 0 65% 0);
+            }
+            5% {
+                clip-path: inset(25% 0 75% 0);
+            }
+            10% {
+                clip-path: inset(43% 0 58% 0);
+            }
+            15% {
+                clip-path: inset(86% 0 15% 0);
+            }
+            20% {
+                clip-path: inset(44% 0 57% 0);
+            }
+            25% {
+                clip-path: inset(25% 0 76% 0);
+            }
+            30% {
+                clip-path: inset(52% 0 49% 0);
+            }
+            35% {
+                clip-path: inset(28% 0 73% 0);
+            }
+            40% {
+                clip-path: inset(24% 0 77% 0);
+            }
+            45% {
+                clip-path: inset(45% 0 56% 0);
+            }
+            50% {
+                clip-path: inset(50% 0 51% 0);
+            }
+            55% {
+                clip-path: inset(70% 0 31% 0);
+            }
+            60% {
+                clip-path: inset(30% 0 71% 0);
+            }
+            65% {
+                clip-path: inset(28% 0 73% 0);
+            }
+            70% {
+                clip-path: inset(93% 0 8% 0);
+            }
+            75% {
+                clip-path: inset(7% 0 94% 0);
+            }
+            80% {
+                clip-path: inset(50% 0 51% 0);
+            }
+            85% {
+                clip-path: inset(28% 0 73% 0);
+            }
+            90% {
+                clip-path: inset(30% 0 71% 0);
+            }
+            95% {
+                clip-path: inset(25% 0 76% 0);
+            }
+            100% {
+                clip-path: inset(10% 0 91% 0);
+            }
+        }
+        
+        /* 3D Scene Container */
+        #space-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #00F0FF;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Section Transitions */
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hologram Effect */
+        .hologram {
+            perspective: 1000px;
+        }
+        
+        .hologram-content {
+            transform-style: preserve-3d;
+            animation: rotate-hologram 20s infinite linear;
+        }
+        
+        @keyframes rotate-hologram {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+        
+        /* Particle Background */
+        #particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .ai-bubble {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 300px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .ai-bubble.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 240, 255, 0.2);
+        }
+        
+        /* Exhibition Cards */
+        .exhibition-card {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .exhibition-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+        
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0B1930;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #00F0FF;
+            animation: loading 2s infinite ease-in-out;
+        }
+        
+        @keyframes loading {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <h1 class="text-4xl md:text-6xl font-orbitron text-cyber-blue mb-4 glitch" data-text="CYBER GOMUSEUM">CYBER GOMUSEUM</h1>
+        <p class="text-lg text-gray-300 mb-6">正在準備您的數碼藝術體驗...</p>
+        <div class="loading-bar"></div>
+        <p class="text-sm text-gray-400 mt-4 data-text">LOADING... 0%</p>
+    </div>
+
+    <!-- Particle Background -->
+    <div id="particles-bg"></div>
+
+    <!-- 3D Space Scene Background -->
+    <div id="space-scene"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="header">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center glass">
+            <a href="#hero" class="text-2xl font-orbitron text-cyber-blue flex items-center">
+                <span class="mr-2"><i class="fas fa-cube"></i></span>
+                <span>CYBER GOMUSEUM</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#exhibitions" class="nav-link text-white hover:text-cyber-blue transition-colors">展覽體驗</a>
+                <a href="#artists" class="nav-link text-white hover:text-cyber-blue transition-colors">藝術家合作</a>
+                <a href="#retail" class="nav-link text-white hover:text-cyber-blue transition-colors">零售區</a>
+                <a href="#about" class="nav-link text-white hover:text-cyber-blue transition-colors">關於我們</a>
+            </nav>
+            
+            <!-- Mobile Navigation Button -->
+            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div class="md:hidden glass hidden" id="mobile-menu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#exhibitions" class="text-white hover:text-cyber-blue transition-colors py-2 border-b border-gray-800">展覽體驗</a>
+                <a href="#artists" class="text-white hover:text-cyber-blue transition-colors py-2 border-b border-gray-800">藝術家合作</a>
+                <a href="#retail" class="text-white hover:text-cyber-blue transition-colors py-2 border-b border-gray-800">零售區</a>
+                <a href="#about" class="text-white hover:text-cyber-blue transition-colors py-2">關於我們</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Spaceship Entrance) -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <div class="container mx-auto px-4 py-16 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-orbitron text-white mb-6 leading-tight">
+                        <span class="text-cyber-blue">CYBER</span> GOMUSEUM
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-lg">
+                        探索數碼藝術的無限可能，體驗來自宇宙深處的創意與科技的完美融合。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#exhibitions" class="neon-blue bg-cyber-dark hover:bg-cyber-blue hover:text-cyber-dark text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 animate-glow">
+                            開始探索
+                        </a>
+                        <a href="#about" class="glass text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 hover:neon-purple">
+                            了解更多
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative hologram">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/fc633566c85749be864568f932347981~tplv-a9rns2rl98-image.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765985571&x-signature=2DDM9b3qha%2BdxhTNjT0K1wGqqVs%3D" 
+                             alt="太空船入口" 
+                             class="rounded-lg shadow-2xl hologram-content w-full">
+                        <div class="absolute inset-0 bg-gradient-to-r from-cyber-blue/20 to-cyber-purple/20 rounded-lg mix-blend-overlay"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#exhibitions" class="text-cyber-blue">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitions Section -->
+    <section id="exhibitions" class="py-20 section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-orbitron text-white mb-4">
+                    <span class="text-cyber-purple">互動展覽</span>體驗
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    探索我們的數碼藝術展覽，每個展覽都是獨一無二的沉浸式體驗，融合科技與藝術的完美結合。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Exhibition 1 -->
+                <div class="exhibition-card rounded-lg overflow-hidden glass group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ae2f9b6a94b54d4c94410ecccd414f61~tplv-a9rns2rl98-image.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765985580&x-signature=qMFCBWcv9CD2i57AnENvrkszrlk%3D" 
+                             alt="數碼藝術展覽" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-4">
+                            <h3 class="text-xl font-orbitron text-white">霓虹宇宙</h3>
+                            <p class="text-gray-300">沉浸式光影體驗</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">
+                            探索霓虹燈與數碼藝術的完美融合，這個展覽將帶領您進入一個充滿活力的數碼宇宙。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-blue data-text">
+                                <i class="fas fa-clock mr-1"></i> 20分鐘體驗
+                            </span>
+                            <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white py-2 px-4 rounded transition-all duration-300 exhibition-detail-btn">
+                                了解詳情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exhibition 2 -->
+                <div class="exhibition-card rounded-lg overflow-hidden glass group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/b67a82b94b474ec79d41186ccec7ecbc.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763998307&x-signature=MY0wnC7RfkS6GGkhr6NihSm6ZHs%3D" 
+                             alt="鏡像空間展覽" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-4">
+                            <h3 class="text-xl font-orbitron text-white">鏡像無限</h3>
+                            <p class="text-gray-300">無限空間體驗</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">
+                            透過無數面鏡子創造出無限延伸的空間感，每一步移動都會改變您周圍的環境，挑戰您的感知。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-blue data-text">
+                                <i class="fas fa-clock mr-1"></i> 15分鐘體驗
+                            </span>
+                            <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white py-2 px-4 rounded transition-all duration-300 exhibition-detail-btn">
+                                了解詳情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exhibition 3 -->
+                <div class="exhibition-card rounded-lg overflow-hidden glass group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/50b027502cbf46d6897834e9d94a2b1d.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1763998307&x-signature=C6xcelW7HNoS1LKyBG5ief66cEU%3D" 
+                             alt="萬聖節主題展覽" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-dark to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-4">
+                            <h3 class="text-xl font-orbitron text-white">數碼萬聖節</h3>
+                            <p class="text-gray-300">互動恐怖體驗</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-300 mb-4">
+                            結合萬聖節元素與數碼技術，這個展覽將帶給您既刺激又有趣的互動體驗，挑戰您的膽量。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-blue data-text">
+                                <i class="fas fa-clock mr-1"></i> 25分鐘體驗
+                            </span>
+                            <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white py-2 px-4 rounded transition-all duration-300 exhibition-detail-btn">
+                                了解詳情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Exhibition Detail Modal -->
+            <div id="exhibition-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+                <div class="bg-cyber-dark rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 neon-blue">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-2xl font-orbitron text-white">展覽詳情</h3>
+                        <button id="close-modal" class="text-gray-400 hover:text-white">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="exhibition-content">
+                        <!-- Content will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists" class="py-20 bg-cyber-gray section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-orbitron text-white mb-4">
+                    <span class="text-cyber-pink">藝術家</span>合作
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    我們與來自全球各地的頂尖數碼藝術家合作，創造出獨一無二的跨界作品。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+                <div class="hologram">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/036b581c430944b89d40a4175a1884ba~tplv-a9rns2rl98-image.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765985589&x-signature=7HYHs2oI35ypKgr8m9jvQ5TlxiY%3D" 
+                         alt="藝術家工作室" 
+                         class="rounded-lg shadow-2xl hologram-content w-full">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyber-pink/20 to-cyber-purple/20 rounded-lg mix-blend-overlay"></div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-orbitron text-white mb-4">創意工作室</h3>
+                    <p class="text-gray-300 mb-6">
+                        我們的藝術家團隊來自不同背景，包括數碼藝術、動畫、音樂和互動設計。他們共同合作，將傳統藝術與現代科技完美融合，創造出令人驚嘆的數碼藝術作品。
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-pink/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-paint-brush text-cyber-pink text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">數碼藝術</h4>
+                                <p class="text-gray-400">融合傳統藝術與數碼技術</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-blue/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-music text-cyber-blue text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">音樂視覺化</h4>
+                                <p class="text-gray-400">將聲音轉化為視覺藝術</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-purple/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-vr-cardboard text-cyber-purple text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">虛擬現實</h4>
+                                <p class="text-gray-400">創建沉浸式虛擬體驗</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Featured Artists -->
+            <h3 class="text-2xl font-orbitron text-white mb-8 text-center">精選藝術家</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Artist 1 -->
+                <div class="glass rounded-lg p-6 text-center hover:neon-pink transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full bg-cyber-pink/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user text-cyber-pink text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-orbitron text-white mb-2">陳思穎</h4>
+                    <p class="text-cyber-pink mb-4">數碼藝術家</p>
+                    <p class="text-gray-300 text-sm">
+                        專注於創建互動式數碼藝術裝置，作品融合東方美學與現代科技。
+                    </p>
+                </div>
+                
+                <!-- Artist 2 -->
+                <div class="glass rounded-lg p-6 text-center hover:neon-blue transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full bg-cyber-blue/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user text-cyber-blue text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-orbitron text-white mb-2">黃子軒</h4>
+                    <p class="text-cyber-blue mb-4">3D動畫師</p>
+                    <p class="text-gray-300 text-sm">
+                        擅長創建沉浸式3D動畫體驗，作品曾在多個國際數碼藝術展覽中展出。
+                    </p>
+                </div>
+                
+                <!-- Artist 3 -->
+                <div class="glass rounded-lg p-6 text-center hover:neon-purple transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full bg-cyber-purple/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user text-cyber-purple text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-orbitron text-white mb-2">李文華</h4>
+                    <p class="text-cyber-purple mb-4">音樂視覺化藝術家</p>
+                    <p class="text-gray-300 text-sm">
+                        將音樂與視覺藝術完美結合，創造出獨特的多感官體驗。
+                    </p>
+                </div>
+                
+                <!-- Artist 4 -->
+                <div class="glass rounded-lg p-6 text-center hover:neon-pink transition-all duration-300">
+                    <div class="w-24 h-24 rounded-full bg-cyber-pink/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user text-cyber-pink text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-orbitron text-white mb-2">張美麗</h4>
+                    <p class="text-cyber-pink mb-4">互動媒體藝術家</p>
+                    <p class="text-gray-300 text-sm">
+                        專注於創建參與式藝術裝置，探索人與科技之間的關係。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Artist Collaboration Form -->
+            <div class="mt-16 glass rounded-lg p-8 max-w-3xl mx-auto">
+                <h3 class="text-2xl font-orbitron text-white mb-6 text-center">成為我們的合作藝術家</h3>
+                <p class="text-gray-300 mb-8 text-center">
+                    我們歡迎來自世界各地的藝術家與我們合作，共同創造獨特的數碼藝術體驗。
+                </p>
+                <form id="artist-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-white mb-2">姓名</label>
+                            <input type="text" id="name" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-white mb-2">電子郵箱</label>
+                            <input type="email" id="email" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="art-form" class="block text-white mb-2">藝術形式</label>
+                        <select id="art-form" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                            <option value="">請選擇藝術形式</option>
+                            <option value="digital-art">數碼藝術</option>
+                            <option value="animation">動畫</option>
+                            <option value="music">音樂</option>
+                            <option value="vr">虛擬現實</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-white mb-2">留言</label>
+                        <textarea id="message" rows="4" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="neon-pink bg-transparent hover:bg-cyber-pink hover:text-cyber-dark text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                            提交申請
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retail Section -->
+    <section id="retail" class="py-20 section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-orbitron text-white mb-4">
+                    <span class="text-cyber-blue">零售區</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    探索我們的零售區，購買獨特的香港本地文創產品和食品，帶回家一個獨特的數碼藝術紀念品。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-orbitron text-white mb-4">NEO ART CAFE</h3>
+                    <p class="text-gray-300 mb-6">
+                        我們的零售區融合了數碼藝術與香港本地文化，提供各種獨特的文創產品和3D打印食品。每一件商品都是由我們的藝術家精心設計，限量發售。
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-blue/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-shopping-bag text-cyber-blue text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">文創產品</h4>
+                                <p class="text-gray-400">限量版數碼藝術印刷品、T恤、配件等</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-pink/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-utensils text-cyber-pink text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">3D打印食品</h4>
+                                <p class="text-gray-400">獨特造型的3D打印點心和飲品</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-cyber-purple/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-gift text-cyber-purple text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold">禮品套裝</h4>
+                                <p class="text-gray-400">精心挑選的藝術品和食品組合</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                        線上購物
+                    </button>
+                </div>
+                <div class="hologram">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/83fbea3b48904c62aca857b287ea30a6~tplv-a9rns2rl98-image.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765985610&x-signature=Ff1aVAxej7Q6bDC8JQ1ueX8WGP4%3D" 
+                         alt="零售區" 
+                         class="rounded-lg shadow-2xl hologram-content w-full">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyber-blue/20 to-cyber-pink/20 rounded-lg mix-blend-overlay"></div>
+                </div>
+            </div>
+            
+            <!-- Products -->
+            <h3 class="text-2xl font-orbitron text-white mb-8 text-center">精選商品</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card glass rounded-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyber-blue/30 to-cyber-purple/30"></div>
+                        <div class="h-full flex items-center justify-center">
+                            <i class="fas fa-tshirt text-6xl text-white opacity-70"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-orbitron text-white mb-2">霓虹藝術T恤</h4>
+                        <p class="text-gray-300 mb-4 text-sm">
+                            限量版數碼藝術印花T恤，採用環保材料製作。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-blue font-bold">HK$399</span>
+                            <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white py-1 px-3 rounded transition-all duration-300">
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card glass rounded-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyber-pink/30 to-cyber-purple/30"></div>
+                        <div class="h-full flex items-center justify-center">
+                            <i class="fas fa-print text-6xl text-white opacity-70"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-orbitron text-white mb-2">數碼藝術印刷品</h4>
+                        <p class="text-gray-300 mb-4 text-sm">
+                            高質量藝術印刷品，限量發行，附藝術家簽名。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-pink font-bold">HK$599</span>
+                            <button class="neon-pink bg-transparent hover:bg-cyber-pink hover:text-cyber-dark text-white py-1 px-3 rounded transition-all duration-300">
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card glass rounded-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyber-blue/30 to-cyber-pink/30"></div>
+                        <div class="h-full flex items-center justify-center">
+                            <i class="fas fa-cookie-bite text-6xl text-white opacity-70"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-orbitron text-white mb-2">3D打印點心</h4>
+                        <p class="text-gray-300 mb-4 text-sm">
+                            獨特造型的3D打印點心，可食用，每款都是藝術品。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-blue font-bold">HK$88</span>
+                            <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white py-1 px-3 rounded transition-all duration-300">
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card glass rounded-lg overflow-hidden">
+                    <div class="relative h-48 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyber-purple/30 to-cyber-pink/30"></div>
+                        <div class="h-full flex items-center justify-center">
+                            <i class="fas fa-gift text-6xl text-white opacity-70"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-orbitron text-white mb-2">藝術禮品套裝</h4>
+                        <p class="text-gray-300 mb-4 text-sm">
+                            包含印刷品、T恤和3D打印點心的精美禮品套裝。
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-cyber-purple font-bold">HK$999</span>
+                            <button class="neon-purple bg-transparent hover:bg-cyber-purple hover:text-cyber-dark text-white py-1 px-3 rounded transition-all duration-300">
+                                加入購物車
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Virtual Try-On Experience -->
+            <div class="mt-16 glass rounded-lg p-8 max-w-4xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl font-orbitron text-white mb-4">虛擬試穿體驗</h3>
+                        <p class="text-gray-300 mb-6">
+                            使用我們的AR技術，在線試穿我們的T恤和配件，看看它們如何適合您的風格。
+                        </p>
+                        <button class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                            開始虛擬試穿
+                        </button>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="glass rounded-lg p-4 aspect-square flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-mobile-alt text-6xl text-cyber-blue mb-4"></i>
+                                <p class="text-gray-300">
+                                    掃描二維碼或點擊按鈕<br>開始虛擬試穿體驗
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-cyber-gray section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-orbitron text-white mb-4">
+                    關於<span class="text-cyber-blue">我們</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    CYBER GOMUSEUM 是一個融合科技與藝術的數碼藝術體驗館，致力於推動數碼藝術的發展和普及。
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="hologram">
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/fc633566c85749be864568f932347981~tplv-a9rns2rl98-image.image?rcl=20251117233146D1870FC3E71D548392FE&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765985571&x-signature=2DDM9b3qha%2BdxhTNjT0K1wGqqVs%3D" 
+                         alt="關於我們" 
+                         class="rounded-lg shadow-2xl hologram-content w-full">
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyber-blue/20 to-cyber-purple/20 rounded-lg mix-blend-overlay"></div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-orbitron text-white mb-4">我們的使命</h3>
+                    <p class="text-gray-300 mb-6">
+                        CYBER GOMUSEUM 旨在創建一個融合科技與藝術的平台，讓公眾能夠體驗和欣賞數碼藝術的魅力。我們相信，數碼技術不僅是一種工具，更是一種藝術表達的媒介，可以創造出前所未有的藝術體驗。
+                    </p>
+                    <p class="text-gray-300 mb-6">
+                        我們的名字靈感來自香港山頂的 GO Museum，但我們將體驗提升到一個全新的層次，創建一個仿佛太空船從宇宙深處帶回各種新奇元素的數碼藝術空間。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass rounded-lg p-4 text-center">
+                            <div class="text-3xl font-orbitron text-cyber-blue mb-2">5+</div>
+                            <p class="text-gray-300">展覽空間</p>
+                        </div>
+                        <div class="glass rounded-lg p-4 text-center">
+                            <div class="text-3xl font-orbitron text-cyber-pink mb-2">20+</div>
+                            <p class="text-gray-300">合作藝術家</p>
+                        </div>
+                        <div class="glass rounded-lg p-4 text-center">
+                            <div class="text-3xl font-orbitron text-cyber-purple mb-2">50+</div>
+                            <p class="text-gray-300">藝術作品</p>
+                        </div>
+                        <div class="glass rounded-lg p-4 text-center">
+                            <div class="text-3xl font-orbitron text-cyber-blue mb-2">10k+</div>
+                            <p class="text-gray-300">年訪問人次</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visit Information -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="glass rounded-lg p-6 hover:neon-blue transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-cyber-blue/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-map-marker-alt text-cyber-blue text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-orbitron text-white mb-2">地點</h3>
+                    <p class="text-gray-300">
+                        香港山頂道123號<br>
+                        CYBER GOMUSEUM 大樓
+                    </p>
+                </div>
+                
+                <div class="glass rounded-lg p-6 hover:neon-pink transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-cyber-pink/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-clock text-cyber-pink text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-orbitron text-white mb-2">開放時間</h3>
+                    <p class="text-gray-300">
+                        星期一至五: 10:00 - 20:00<br>
+                        星期六至日: 10:00 - 22:00<br>
+                        公眾假期: 10:00 - 22:00
+                    </p>
+                </div>
+                
+                <div class="glass rounded-lg p-6 hover:neon-purple transition-all duration-300">
+                    <div class="w-16 h-16 rounded-full bg-cyber-purple/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-ticket-alt text-cyber-purple text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-orbitron text-white mb-2">門票</h3>
+                    <p class="text-gray-300">
+                        成人: HK$180<br>
+                        學生: HK$120<br>
+                        長者: HK$120<br>
+                        家庭套票: HK$450 (2成人+2兒童)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="glass rounded-lg p-8 max-w-3xl mx-auto">
+                <h3 class="text-2xl font-orbitron text-white mb-6 text-center">聯繫我們</h3>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="contact-name" class="block text-white mb-2">姓名</label>
+                            <input type="text" id="contact-name" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-white mb-2">電子郵箱</label>
+                            <input type="email" id="contact-email" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="contact-subject" class="block text-white mb-2">主題</label>
+                        <input type="text" id="contact-subject" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue">
+                    </div>
+                    <div>
+                        <label for="contact-message" class="block text-white mb-2">留言</label>
+                        <textarea id="contact-message" rows="4" class="w-full bg-cyber-dark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="neon-blue bg-transparent hover:bg-cyber-blue hover:text-cyber-dark text-white font-bold py-3 px-8 rounded-lg transition-all duration-300">
+                            發送留言
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cyber-dark py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-orbitron text-cyber-blue mb-4">CYBER GOMUSEUM</h3>
+                    <p class="text-gray-300 mb-4">
+                        融合科技與藝術的數碼藝術體驗館，帶您進入數碼藝術的奇妙世界。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-orbitron text-white mb-4">快速鏈接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#exhibitions" class="text-gray-300 hover:text-cyber-blue transition-colors">展覽體驗</a></li>
+                        <li><a href="#artists" class="text-gray-300 hover:text-cyber-blue transition-colors">藝術家合作</a></li>
+                        <li><a href="#retail" class="text-gray-300 hover:text-cyber-blue transition-colors">零售區</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-cyber-blue transition-colors">關於我們</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-orbitron text-white mb-4">參觀信息</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">香港山頂道123號</li>
+                        <li class="text-gray-300">info@cybergomuseum.hk</li>
+                        <li class="text-gray-300">+852 1234 5678</li>
+                        <li class="text-gray-300">10:00 - 20:00 (平日)</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-orbitron text-white mb-4">訂閱通訊</h3>
+                    <p class="text-gray-300 mb-4">
+                        訂閱我們的電子通訊，獲取最新展覽和活動信息。
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="您的電子郵箱" class="bg-cyber-gray border border-gray-700 rounded-l-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue flex-grow">
+                        <button type="submit" class="bg-cyber-blue hover:bg-cyber-blue/80 text-white px-4 py-2 rounded-r-lg transition-colors">
+                            訂閱
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 mt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; 2023 CYBER GOMUSEUM. 保留所有權利。
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <button id="ai-button" class="w-16 h-16 rounded-full bg-cyber-blue hover:bg-cyber-blue/80 flex items-center justify-center shadow-lg transition-all duration-300">
+            <i class="fas fa-robot text-white text-2xl"></i>
+        </button>
+        
+        <div id="ai-bubble" class="ai-bubble glass rounded-lg p-6">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-lg font-orbitron text-white">AI 導覽員</h3>
+                <button id="close-ai" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="text-gray-300 mb-4">
+                您好！我是CYBER GOMUSEUM的AI導覽員，有什麼可以幫助您的嗎？
+            </p>
+            <div class="space-y-2 mb-4">
+                <button class="ai-question w-full text-left bg-cyber-dark hover:bg-cyber-dark/80 text-white px-4 py-2 rounded-lg transition-colors">
+                    展覽時間表
+                </button>
+                <button class="ai-question w-full text-left bg-cyber-dark hover:bg-cyber-dark/80 text-white px-4 py-2 rounded-lg transition-colors">
+                    購買門票
+                </button>
+                <button class="ai-question w-full text-left bg-cyber-dark hover:bg-cyber-dark/80 text-white px-4 py-2 rounded-lg transition-colors">
+                    如何到達
+                </button>
+            </div>
+            <div class="flex">
+                <input type="text" placeholder="輸入您的問題..." class="bg-cyber-dark border border-gray-700 rounded-l-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue flex-grow">
+                <button class="bg-cyber-blue hover:bg-cyber-blue/80 text-white px-4 py-2 rounded-r-lg transition-colors">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Loading Screen
+            const loadingScreen = document.getElementById('loading-screen');
+            const loadingProgress = loadingScreen.querySelector('.data-text');
+            
+            // Simulate loading progress
+            let progress = 0;
+            const loadingInterval = setInterval(() => {
+                progress += 5;
+                loadingProgress.textContent = `LOADING... ${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(loadingInterval);
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        loadingScreen.style.visibility = 'hidden';
+                    }, 500);
+                }
+            }, 100);
+            
+            // Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('glass');
+                } else {
+                    header.classList.remove('glass');
+                }
+            });
+            
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Smooth Scrolling for Navigation Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Section Visibility Animation
+            const sections = document.querySelectorAll('.section');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Exhibition Modal
+            const exhibitionButtons = document.querySelectorAll('.exhibition-detail-btn');
+            const exhibitionModal = document.getElementById('exhibition-modal');
+            const closeModal = document.getElementById('close-modal');
+            const exhibitionContent = document.getElementById('exhibition-content');
+            
+            exhibitionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('.exhibition-card');
+                    const title = card.querySelector('h3').textContent;
+                    const description = card.querySelector('p').textContent;
+                    const duration = card.querySelector('.data-text').textContent;
+                    const image = card.querySelector('img').src;
+                    
+                    exhibitionContent.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <img src="${image}" alt="${title}" class="w-full rounded-lg mb-4">
+                                <div class="flex justify-between items-center bg-cyber-dark rounded-lg p-4">
+                                    <span class="text-cyber-blue data-text">${duration}</span>
+                                    <button class="neon-pink bg-transparent hover:bg-cyber-pink hover:text-cyber-dark text-white py-2 px-4 rounded transition-all duration-300">
+                                        預訂體驗
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-orbitron text-white mb-4">${title}</h3>
+                                <p class="text-gray-300 mb-6">${description}</p>
+                                <p class="text-gray-300 mb-6">
+                                    這個沉浸式體驗融合了最新的數碼技術和藝術創意，帶您進入一個前所未有的視覺世界。您將有機會與數碼藝術作品互動，創造出屬於自己的藝術體驗。
+                                </p>
+                                <h4 class="text-xl font-orbitron text-white mb-2">體驗亮點</h4>
+                                <ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
+                                    <li>互動式數碼藝術裝置</li>
+                                    <li>沉浸式音效體驗</li>
+                                    <li>可拍照打卡的藝術空間</li>
+                                    <li>限量版紀念品</li>
+                                </ul>
+                                <h4 class="text-xl font-orbitron text-white mb-2">適合人群</h4>
+                                <p class="text-gray-300">
+                                    適合所有年齡段的藝術愛好者、科技愛好者和尋求獨特體驗的遊客。
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    exhibitionModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            closeModal.addEventListener('click', () => {
+                exhibitionModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            exhibitionModal.addEventListener('click', (e) => {
+                if (e.target === exhibitionModal) {
+                    exhibitionModal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // AI Assistant
+            const aiButton = document.getElementById('ai-button');
+            const aiBubble = document.getElementById('ai-bubble');
+            const closeAi = document.getElementById('close-ai');
+            const aiQuestions = document.querySelectorAll('.ai-question');
+            
+            aiButton.addEventListener('click', () => {
+                aiBubble.classList.toggle('visible');
+            });
+            
+            closeAi.addEventListener('click', () => {
+                aiBubble.classList.remove('visible');
+            });
+            
+            aiQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const questionText = question.textContent.trim();
+                    let response = '';
+                    
+                    if (questionText === '展覽時間表') {
+                        response = '我們的展覽時間如下：<br><br>霓虹宇宙：10:00 - 18:00<br>鏡像無限：10:30 - 18:30<br>數碼萬聖節：11:00 - 19:00<br><br>每個展覽的體驗時間約為15-25分鐘，建議您提前預訂。';
+                    } else if (questionText === '購買門票') {
+                        response = '您可以在我們的網站或現場購買門票。門票價格如下：<br><br>成人：HK$180<br>學生：HK$120<br>長者：HK$120<br>家庭套票：HK$450 (2成人+2兒童)<br><br>請點擊<a href="#" class="text-cyber-blue">這裡</a>進行線上購票。';
+                    } else if (questionText === '如何到達') {
+                        response = '我們位於香港山頂道123號。您可以：<br><br>1. 乘坐山頂纜車至山頂站，步行5分鐘<br>2. 乘坐巴士15C至山頂廣場，步行3分鐘<br>3. 自駕前往，我們提供停車場<br><br>請點擊<a href="#" class="text-cyber-blue">這裡</a>查看詳細地圖。';
+                    }
+                    
+                    exhibitionContent.innerHTML = `
+                        <div class="mb-4">
+                            <p class="text-gray-300">${response}</p>
+                        </div>
+                        <div class="flex">
+                            <input type="text" placeholder="還有其他問題嗎？" class="bg-cyber-dark border border-gray-700 rounded-l-lg px-4 py-2 text-white focus:outline-none focus:border-cyber-blue flex-grow">
+                            <button class="bg-cyber-blue hover:bg-cyber-blue/80 text-white px-4 py-2 rounded-r-lg transition-colors">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+            });
+            
+            // Form Submission
+            const artistForm = document.getElementById('artist-form');
+            const contactForm = document.getElementById('contact-form');
+            
+            if (artistForm) {
+                artistForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('感謝您的申請！我們的團隊將盡快與您聯繫。');
+                    artistForm.reset();
+                });
+            }
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('感謝您的留言！我們將盡快回復您。');
+                    contactForm.reset();
+                });
+            }
+            
+            // Initialize Particles Background
+            if (typeof tsParticles !== 'undefined') {
+                tsParticles.load("particles-bg", {
+                    fullScreen: false,
+                    particles: {
+                        number: {
+                            value: 80,
+                            density: {
+                                enable: true,
+                                value_area: 800
+                            }
+                        },
+                        color: {
+                            value: ["#00F0FF", "#6E2BFF", "#FF2A6D"]
+                        },
+                        shape: {
+                            type: "circle",
+                            stroke: {
+                                width: 0,
+                                color: "#000000"
+                            }
+                        },
+                        opacity: {
+                            value: 0.5,
+                            random: true,
+                            anim: {
+                                enable: true,
+                                speed: 1,
+                                opacity_min: 0.1,
+                                sync: false
+                            }
+                        },
+                        size: {
+                            value: 3,
+                            random: true,
+                            anim: {
+                                enable: true,
+                                speed: 2,
+                                size_min: 0.1,
+                                sync: false
+                            }
+                        },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: "#00F0FF",
+                            opacity: 0.2,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1,
+                            direction: "none",
+                            random: true,
+                            straight: false,
+                            out_mode: "out",
+                            bounce: false,
+                            attract: {
+                                enable: false,
+                                rotateX: 600,
+                                rotateY: 1200
+                            }
+                        }
+                    },
+                    interactivity: {
+                        detect_on: "canvas",
+                        events: {
+                            onhover: {
+                                enable: true,
+                                mode: "grab"
+                            },
+                            onclick: {
+                                enable: true,
+                                mode: "push"
+                            },
+                            resize: true
+                        },
+                        modes: {
+                            grab: {
+                                distance: 140,
+                                line_linked: {
+                                    opacity: 0.5
+                                }
+                            },
+                            push: {
+                                particles_nb: 4
+                            }
+                        }
+                    },
+                    retina_detect: true
+                });
+            }
+            
+            // Initialize 3D Space Scene with Three.js
+            function initSpaceScene() {
+                if (typeof THREE === 'undefined') return;
+                
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                
+                const renderer = new THREE.WebGLRenderer({ alpha: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setClearColor(0x000000, 0);
+                
+                const container = document.getElementById('space-scene');
+                if (container) {
+                    container.appendChild(renderer.domElement);
+                }
+                
+                // Create stars
+                const starsGeometry = new THREE.BufferGeometry();
+                const starsCount = 1000;
+                
+                const posArray = new Float32Array(starsCount * 3);
+                
+                for (let i = 0; i < starsCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 10;
+                }
+                
+                starsGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+                
+                const starsMaterial = new THREE.PointsMaterial({
+                    size: 0.02,
+                    color: 0x00F0FF
+                });
+                
+                const starsMesh = new THREE.Points(starsGeometry, starsMaterial);
+                scene.add(starsMesh);
+                
+                // Create planets
+                const planets = [];
+                
+                for (let i = 0; i < 5; i++) {
+                    const geometry = new THREE.SphereGeometry(0.2 + Math.random() * 0.3, 32, 32);
+                    
+                    const material = new THREE.MeshBasicMaterial({
+                        color: i % 3 === 0 ? 0x00F0FF : i % 3 === 1 ? 0x6E2BFF : 0xFF2A6D,
+                        transparent: true,
+                        opacity: 0.7
+                    });
+                    
+                    const planet = new THREE.Mesh(geometry, material);
+                    
+                    planet.position.x = (Math.random() - 0.5) * 10;
+                    planet.position.y = (Math.random() - 0.5) * 10;
+                    planet.position.z = (Math.random() - 0.5) * 10;
+                    
+                    planet.rotationSpeed = Math.random() * 0.01;
+                    planet.orbitSpeed = Math.random() * 0.005;
+                    planet.orbitRadius = Math.random() * 2;
+                    planet.orbitAngle = Math.random() * Math.PI * 2;
+                    
+                    scene.add(planet);
+                    planets.push(planet);
+                }
+                
+                camera.position.z = 5;
+                
+                // Animation loop
+                function animate() {
+                    requestAnimationFrame(animate);
+                    
+                    starsMesh.rotation.y += 0.001;
+                    
+                    planets.forEach(planet => {
+                        planet.rotation.y += planet.rotationSpeed;
+                        
+                        // Orbit around center
+                        planet.orbitAngle += planet.orbitSpeed;
+                        planet.position.x = Math.cos(planet.orbitAngle) * planet.orbitRadius;
+                        planet.position.z = Math.sin(planet.orbitAngle) * planet.orbitRadius;
+                    });
+                    
+                    renderer.render(scene, camera);
+                }
+                
+                // Handle window resize
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+                
+                animate();
+            }
+            
+            // Initialize 3D scene
+            initSpaceScene();
+            
+            // Initialize GSAP animations
+            if (typeof gsap !== 'undefined') {
+                // Hero section animations
+                gsap.from('.hologram-content', {
+                    duration: 2,
+                    y: 50,
+                    opacity: 0,
+                    ease: 'power3.out',
+                    delay: 1
+                });
+                
+                gsap.from('#hero h1', {
+                    duration: 1.5,
+                    y: -50,
+                    opacity: 0,
+                    ease: 'power3.out'
+                });
+                
+                gsap.from('#hero p', {
+                    duration: 1.5,
+                    y: 30,
+                    opacity: 0,
+                    ease: 'power3.out',
+                    delay: 0.3
+                });
+                
+                gsap.from('#hero .flex.flex-wrap', {
+                    duration: 1.5,
+                    y: 30,
+                    opacity: 0,
+                    ease: 'power3.out',
+                    delay: 0.6
+                });
+                
+                // Scroll-triggered animations
+                if (typeof ScrollTrigger !== 'undefined') {
+                    // Exhibition cards animation
+                    gsap.utils.toArray('.exhibition-card').forEach((card, i) => {
+                        gsap.from(card, {
+                            scrollTrigger: {
+                                trigger: card,
+                                start: 'top bottom-=100',
+                                toggleActions: 'play none none none'
+                            },
+                            duration: 0.8,
+                            y: 50,
+                            opacity: 0,
+                            ease: 'power3.out',
+                            delay: i * 0.2
+                        });
+                    });
+                    
+                    // Artist cards animation
+                    gsap.utils.toArray('#artists .glass').forEach((card, i) => {
+                        gsap.from(card, {
+                            scrollTrigger: {
+                                trigger: card,
+                                start: 'top bottom-=100',
+                                toggleActions: 'play none none none'
+                            },
+                            duration: 0.8,
+                            y: 50,
+                            opacity: 0,
+                            ease: 'power3.out',
+                            delay: i * 0.2
+                        });
+                    });
+                    
+                    // Product cards animation
+                    gsap.utils.toArray('.product-card').forEach((card, i) => {
+                        gsap.from(card, {
+                            scrollTrigger: {
+                                trigger: card,
+                                start: 'top bottom-=100',
+                                toggleActions: 'play none none none'
+                            },
+                            duration: 0.8,
+                            y: 50,
+                            opacity: 0,
+                            ease: 'power3.out',
+                            delay: i * 0.2
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
